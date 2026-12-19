@@ -9,7 +9,7 @@ public class HomePage extends BasePage {
     private static final By ROOM_CARD = By.cssSelector(".room-card, .hotel-room-info");
     // Matches "Book now" / "Book this room" whether it is a link or a button
     private static final By BOOK_ROOM = By.xpath(
-            "(//*[self::a or self::button][contains(translate(normalize-space(.),'BOK','bok'),'book')])[1]");
+            "(//*[self::a or self::button][normalize-space()='Book now'])[1]");
     private static final By RESERVE_NOW = By.xpath(
             "//button[contains(translate(normalize-space(.),'RESEVNOW','resevnow'),'reserve now')]");
     private static final By FIRSTNAME = By.cssSelector("input[name='firstname'], #firstname");
