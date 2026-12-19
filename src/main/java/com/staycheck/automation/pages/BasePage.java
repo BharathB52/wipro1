@@ -33,5 +33,15 @@ public abstract class BasePage {
         try { return visible(by).isDisplayed(); } catch (TimeoutException e) { return false; }
     }
 
+    /** True if the element becomes visible within the given seconds (never throws). */
+    protected boolean appears(By by, int seconds) {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(seconds)).until(ExpectedConditions.visibilityOfElementLocated(by));
+            return true;
+        } catch (TimeoutException e) {
+            return false;
+        }
+    }
+
     public String title() { return driver.getTitle(); }
 }

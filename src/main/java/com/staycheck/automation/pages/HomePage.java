@@ -7,13 +7,19 @@ import org.openqa.selenium.WebDriver;
 
 public class HomePage extends BasePage {
     private static final By ROOM_CARD = By.cssSelector(".room-card, .hotel-room-info");
-    private static final By BOOK_THIS_ROOM = By.xpath("(//button[contains(.,'Book this room')])[1]");
-    private static final By FIRSTNAME = By.name("firstname");
-    private static final By LASTNAME = By.name("lastname");
-    private static final By EMAIL = By.name("email");
-    private static final By PHONE = By.name("phone");
-    private static final By SUBMIT = By.xpath("//button[normalize-space()='Book']");
-    private static final By CONFIRMATION = By.xpath("//*[contains(text(),'Booking Successful')]");
+    // Matches "Book now" / "Book this room" whether it is a link or a button
+    private static final By BOOK_ROOM = By.xpath(
+            "(//*[self::a or self::button][contains(translate(normalize-space(.),'BOK','bok'),'book')])[1]");
+    private static final By RESERVE_NOW = By.xpath(
+            "//button[contains(translate(normalize-space(.),'RESEVNOW','resevnow'),'reserve now')]");
+    private static final By FIRSTNAME = By.cssSelector("input[name='firstname'], #firstname");
+    private static final By LASTNAME = By.cssSelector("input[name='lastname'], #lastname");
+    private static final By EMAIL = By.cssSelector("input[name='email'], #email");
+    private static final By PHONE = By.cssSelector("input[name='phone'], #phone");
+    private static final By SUBMIT = By.xpath(
+            "//button[normalize-space()='Book' or contains(translate(normalize-space(.),'RESEVNOW','resevnow'),'reserve now')]");
+    private static final By CONFIRMATION = By.xpath(
+            "//*[contains(text(),'Booking Successful') or contains(text(),'Booking Confirmed')]");
 
     public HomePage(WebDriver driver) { super(driver); }
 
@@ -27,8 +33,13 @@ public class HomePage extends BasePage {
         return driver.findElements(ROOM_CARD).size();
     }
 
+    /** Clicks "Book now"; if the form is hidden behind a "Reserve Now" button, opens it too. */
     public HomePage openBookingForm() {
-        click(BOOK_THIS_ROOM);
+        click(BOOK_ROOM);
+        if (!appears(FIRSTNAME, 5) && appears(RESERVE_NOW, 3)) {
+            click(RESERVE_NOW);
+        }
+        visible(FIRSTNAME);
         return this;
     }
 

@@ -15,7 +15,7 @@ public final class BookingApi {
     }
 
     public static Response create(Booking booking) {
-        return RestAssured.given().spec(ApiClient.spec()).body(booking).post("/api/booking/");
+        return RestAssured.given().spec(ApiClient.spec()).body(booking).post("/api/booking");
     }
 
     /** Used for negative tests where the payload is deliberately invalid. */
@@ -32,12 +32,12 @@ public final class BookingApi {
         body.put("email", email);
         body.put("phone", phone);
         body.put("bookingdates", dates);
-        return RestAssured.given().spec(ApiClient.spec()).body(body).post("/api/booking/");
+        return RestAssured.given().spec(ApiClient.spec()).body(body).post("/api/booking");
     }
 
     public static Response listForRoom(String token, int roomId) {
         return RestAssured.given().spec(ApiClient.spec()).cookie("token", token)
-                .queryParam("roomid", roomId).get("/api/booking/");
+                .queryParam("roomid", roomId).get("/api/booking");
     }
 
     public static Response delete(String token, int bookingId) {
