@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="StayCheck Hybrid Suite" verbose="1">
+  <test name="Cucumber BDD Execution">
+    <classes>
+      <class name="com.staycheck.automation.runners.TestRunner"/>
+    </classes>
+  </test>
+</suite>
