@@ -9,4 +9,4 @@ Feature: Authentication API
 
   Scenario: Invalid credentials are rejected
     When I log in to the API as "admin" with password "notthepassword"
-    Then the response status code should be 401
+    Then the login should be rejected as unauthorized

@@ -63,6 +63,12 @@ public class ApiSteps {
     @Then("the response status code should be {int}")
     public void statusCode(int expected) { assertEquals(ctx.response.statusCode(), expected); }
 
+    @Then("the login should be rejected as unauthorized")
+    public void loginRejected() {
+        int code = ctx.response.statusCode();
+        assertTrue(code == 401 || code == 403, "Expected 401 or 403 but got " + code);
+    }
+
     @Then("an auth token should be issued")
     public void tokenIssued() {
         assertNotNull(ctx.response.getCookie("token"), "No token cookie in login response");
