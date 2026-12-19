@@ -63,14 +63,10 @@ mvn test -Dcucumber.filter.tags="@mobile"             # Appium (emulator + Appiu
 * `target/rerun.txt` – failed scenarios list for re-execution
 * API failures print the full request/response automatically.
 
-## Design decisions worth explaining in your viva
+## Design decisions 
 1. **ThreadLocal driver + per-scenario DI context** → safe for parallel execution.
 2. **Lazy page objects in `TestContext`** → driver starts in a hook, pages never hold stale drivers.
 3. **Unique generated test data + `@cleanup` hook** → repeatable runs on a shared public environment.
 4. **One page-object layer for desktop and mobile** → Appium reuses `HomePage` with an `AndroidDriver`.
 5. **Step classes by concern (UI / API / Hybrid)** → hybrid steps compose both layers without duplication.
 
-## Submission checklist
-- [ ] Repo is public, contains this structure, `README.md`, and a green CI run
-- [ ] Screenshot of `ExtentReport.html` committed under `docs/`
-- [ ] Repo link submitted to Wipro
